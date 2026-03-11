@@ -1,7 +1,7 @@
 package cs6650.assignment.chatclient;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.websocket.*;
+import javax.websocket.*;
 
 import java.net.URI;
 import java.util.concurrent.BlockingQueue;

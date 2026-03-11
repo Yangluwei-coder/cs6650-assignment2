@@ -1,10 +1,10 @@
 package cs6650.assignment.chatclient;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.websocket.ClientEndpoint;
-import jakarta.websocket.ContainerProvider;
-import jakarta.websocket.Session;
-import jakarta.websocket.WebSocketContainer;
+import javax.websocket.ClientEndpoint;
+import javax.websocket.ContainerProvider;
+import javax.websocket.Session;
+import javax.websocket.WebSocketContainer;
 
 import java.net.URI;
 import java.util.concurrent.BlockingQueue;
@@ -35,7 +35,7 @@ public class ChatSender implements Runnable {
                 try (Session session = container.connectToServer(this, new URI(serverUri))) {
                     connected = true;
 
-                    session.addMessageHandler(new jakarta.websocket.MessageHandler.Whole<String>() {
+                    session.addMessageHandler(new javax.websocket.MessageHandler.Whole<String>() {
                         @Override
                         public void onMessage(String message) {
                         }

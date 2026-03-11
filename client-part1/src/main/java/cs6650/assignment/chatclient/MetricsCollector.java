@@ -7,7 +7,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.LongAdder;
 
 public class MetricsCollector {
-    // 改用 Double 存储毫秒，保留精度
     private final List<Double> latencies = Collections.synchronizedList(new ArrayList<>());
     private final LongAdder success = new LongAdder();
     private final LongAdder failure = new LongAdder();
@@ -28,7 +27,6 @@ public class MetricsCollector {
 
     public void enable(boolean enabled) { this.enabled = enabled; }
 
-    // 接收纳秒差值，内部转毫秒
     public void record(long timestamp, long latencyNanos, boolean ok, String messageType, String roomId) {
         if (!enabled) return;
 
@@ -42,7 +40,7 @@ public class MetricsCollector {
         typeCount.computeIfAbsent(messageType, k -> new LongAdder()).increment();
 
         try {
-            // synchronized 确保多线程写入文件不乱序
+            // synchronized
             synchronized (writer) {
                 writer.write(String.format("%d,%s,%.2f,%s,%s\n",
                         timestamp, messageType, latencyMs, ok ? "OK" : "FAIL", roomId));

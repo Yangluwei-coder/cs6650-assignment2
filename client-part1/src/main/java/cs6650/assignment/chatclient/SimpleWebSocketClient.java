@@ -12,7 +12,7 @@ public class SimpleWebSocketClient {
     private static final AtomicInteger failCount = new AtomicInteger(0);
 
     public static void main(String[] args) throws Exception {
-        String serverUrl = "ws://54.146.230.194:8080/chat/";
+        String serverUrl = "ws://http://44.218.121.105:8080/chat/";
 
         // --- WARMUP PHASE ---
         System.out.println("Starting Warmup (32 threads, 32,000 messages)...");

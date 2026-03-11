@@ -1,0 +1,14 @@
+Network Configuration and Security Groups
+To ensure secure and efficient traffic flow, the following Security Groups (SG) were configured:
+
+ALB Security Group (alb-security-group):
+
+Inbound Rules: Allows HTTP (Port 80) from 0.0.0.0/0 to accept public client requests.
+
+Outbound Rules: Allows Custom TCP (Port 8080) to the EC2 instances' Security Group to facilitate health checks and traffic forwarding.
+
+EC2 Instance Security Group (cs6650-lab1-sg):
+
+Inbound Rules: Allows Custom TCP (Port 8080) exclusively from the alb-security-group ID. This ensures that the application servers only accept traffic filtered by the Load Balancer.
+
+Inbound Rules (Management): Allows SSH (Port 22) from restricted IP ranges for administrative access.

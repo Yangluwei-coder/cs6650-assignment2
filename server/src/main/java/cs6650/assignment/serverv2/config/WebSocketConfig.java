@@ -1,10 +1,12 @@
-package cs6650.assignment.chatserver.config;
+package cs6650.assignment.serverv2.config;
 
-import cs6650.assignment.chatserver.handler.ChatWebSocketHandler;
+import cs6650.assignment.serverv2.handler.ChatWebSocketHandler;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
 import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
+import org.springframework.web.socket.server.standard.TomcatRequestUpgradeStrategy;
+import org.springframework.web.socket.server.support.DefaultHandshakeHandler;
 
 @Configuration
 @EnableWebSocket
@@ -18,8 +20,8 @@ public class WebSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry
-                .addHandler(chatWebSocketHandler, "/chat/{roomId}")
-                .setAllowedOrigins("*"); // 本地测试先放开
+        registry.addHandler(chatWebSocketHandler, "/chat/**")
+                .setAllowedOrigins("*")
+                .setHandshakeHandler(new DefaultHandshakeHandler(new TomcatRequestUpgradeStrategy()));
     }
 }

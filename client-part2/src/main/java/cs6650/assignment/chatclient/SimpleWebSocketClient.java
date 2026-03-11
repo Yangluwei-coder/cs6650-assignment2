@@ -40,7 +40,7 @@ public class SimpleWebSocketClient {
         for (int i = 0; i < numThreads; i++) {
             // record reconnection
             metrics.recordConnection();
-            pool.submit(new ChatSender("ws://54.146.230.194:8080/chat/room" + (i % 20), queue, metrics));
+            pool.submit(new ChatSender("ws://http://44.218.121.105:8080/chat/room" + (i % 20), queue, metrics));
             try {
                 Thread.sleep(200); // reduce handshake pressure
             } catch (InterruptedException e) {
