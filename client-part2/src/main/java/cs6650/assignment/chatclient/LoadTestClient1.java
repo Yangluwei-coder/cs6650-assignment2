@@ -2,123 +2,75 @@ package cs6650.assignment.chatclient;
 
 import java.net.URI;
 import java.net.http.HttpClient;
-import java.net.http.WebSocket;
-import java.time.Instant;
-import java.util.*;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.LongAdder;
 
 public class LoadTestClient1 {
 
-    private static final String BASE_WS_URL =
-            "ws://LoadBalancer-892292294.us-east-1.elb.amazonaws.com/chat-server/chat/";
-
-    private static final int TOTAL_MESSAGES = 500000;
-    private static final int MAX_RETRIES = 3;
-
-    private static final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(java.time.Duration.ofSeconds(10))
-            .build();
-
-    // 指标统计器
-    private static final LongAdder successfulMessages = new LongAdder();
-    private static final LongAdder connectionFailures = new LongAdder();
-    private static final LongAdder retryCounts = new LongAdder();
+    private static final String BASE_WS_URL = "ws://44.218.121.105:8080/chat/";
+    private static final String METRICS_API_URL = "http://44.218.121.105:8081/api/metrics";
+    private static final int TOTAL_MESSAGES = 50000;
 
     public static void main(String[] args) throws Exception {
-        // 根据场景要求，你可以分别运行 1, 2, 4 实例测试
-        int[] threadConfigs = {64, 128, 256, 512};
-        for (int threads : threadConfigs) {
-            runTest(threads);
-            successfulMessages.reset();
-            connectionFailures.reset();
-            retryCounts.reset();
-        }
+        runTest(128);
+        fetchAndLogMetrics();
     }
 
     private static void runTest(int numThreads) throws Exception {
         System.out.println("\n>>> Starting Scenario: " + numThreads + " threads, Total " + TOTAL_MESSAGES + " messages");
-        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
-        int messagesPerThread = TOTAL_MESSAGES / numThreads;
-        CountDownLatch latch = new CountDownLatch(numThreads);
-        List<Long> latencies = Collections.synchronizedList(new ArrayList<>());
 
+        MetricsCollector metrics = new MetricsCollector("results/metrics.csv");
+        metrics.enable(true);
+
+        BlockingQueue<ChatMessage> queue = new LinkedBlockingQueue<>(100000);
+        new Thread(new MessageGenerator(queue, TOTAL_MESSAGES)).start();
+
+        ExecutorService pool = Executors.newFixedThreadPool(numThreads);
         long startTime = System.currentTimeMillis();
 
         for (int i = 0; i < numThreads; i++) {
-            executor.submit(() -> {
-                WebSocket webSocket = null;
-                try {
-                    int roomId = ThreadLocalRandom.current().nextInt(1, 21);
-                    String wsUrl = BASE_WS_URL + roomId;
-
-                    // 1. Connection with Failure Tracking
-                    try {
-                        webSocket = client.newWebSocketBuilder()
-                                .buildAsync(URI.create(wsUrl), new WebSocket.Listener() {})
-                                .join();
-                    } catch (Exception e) {
-                        connectionFailures.increment();
-                        return;
-                    }
-
-                    for (int j = 0; j < messagesPerThread; j++) {
-                        String payload = String.format(
-                                "{\"messageId\":\"%s\",\"roomId\":\"%d\",\"userId\":%d,\"username\":\"test\",\"message\":\"hello\",\"timestamp\":\"%s\",\"messageType\":\"TEXT\"}",
-                                UUID.randomUUID(), roomId, ThreadLocalRandom.current().nextInt(1, 1000), Instant.now().toString()
-                        );
-
-                        // 2. Send with Retry Logic
-                        boolean sent = false;
-                        int attempts = 0;
-                        while (!sent && attempts <= MAX_RETRIES) {
-                            long start = System.currentTimeMillis();
-                            try {
-                                webSocket.sendText(payload, true).join();
-                                long end = System.currentTimeMillis();
-                                latencies.add(end - start);
-                                successfulMessages.increment();
-                                sent = true;
-                            } catch (Exception e) {
-                                attempts++;
-                                retryCounts.increment();
-                                if (attempts > MAX_RETRIES) break;
-                            }
-                        }
-                    }
-                    webSocket.sendClose(WebSocket.NORMAL_CLOSURE, "done").join();
-                } catch (Exception e) {
-                    // 记录静默错误
-                } finally {
-                    latch.countDown();
-                }
-            });
+            final int roomId = (i % 20) + 1;
+            String wsUrl = BASE_WS_URL + roomId;
+            metrics.recordConnection();
+            pool.submit(new ChatSender(wsUrl, queue, metrics));
         }
 
-        latch.await();
+        pool.shutdown();
+        pool.awaitTermination(60, TimeUnit.MINUTES);
         long endTime = System.currentTimeMillis();
-        executor.shutdown();
-        calculateMetrics(numThreads, latencies, startTime, endTime);
+
+        metrics.printSummary(endTime - startTime, numThreads, 0);
     }
 
-    private static void calculateMetrics(int threads, List<Long> latencies, long start, long end) {
-        if (latencies.isEmpty()) {
-            System.out.println("No data collected for " + threads + " threads.");
-            return;
-        }
-        Collections.sort(latencies);
-        int size = latencies.size();
-        double duration = (end - start) / 1000.0;
-        double throughput = size / duration;
+    private static void fetchAndLogMetrics() {
+        System.out.println("\n========================================");
+        System.out.println(">>> Fetching Metrics from consumer-v3...");
+        System.out.println("========================================");
+        try {
+            Thread.sleep(10000);
 
-        System.out.println("\n--- Client Metrics (" + threads + " threads) ---");
-        System.out.println("Total Runtime: " + String.format("%.2f", duration) + " s");
-        System.out.println("Messages per second (Throughput): " + String.format("%.2f", throughput) + " msg/sec");
-        System.out.println("Total Successful Messages: " + successfulMessages.sum());
-        System.out.println("Connection Failures: " + connectionFailures.sum());
-        System.out.println("Total Retries: " + retryCounts.sum());
-        System.out.println("Mean Latency: " + (latencies.stream().mapToLong(Long::longValue).sum() / size) + " ms");
-        System.out.println("P99 Latency: " + latencies.get((int) (size * 0.99)) + " ms");
-        System.out.println("----------------------------------------------");
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(METRICS_API_URL))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200) {
+                System.out.println(">>> Metrics API Response:");
+                String json = response.body()
+                        .replace(",\"", ",\n  \"")
+                        .replace("{\"", "{\n  \"")
+                        .replace("}", "\n}");
+                System.out.println(json);
+            } else {
+                System.out.println("Metrics API returned status: " + response.statusCode());
+            }
+        } catch (Exception e) {
+            System.err.println("Failed to fetch metrics: " + e.getMessage());
+        }
+        System.out.println("========================================");
     }
 }

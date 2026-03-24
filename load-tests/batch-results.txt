@@ -1,0 +1,866 @@
+Part2:
+test 100/100
+/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home/bin/java -javaagent:/Users/kk/Desktop/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=49774 -Dfile.encoding=UTF-8 -classpath /Users/kk/Desktop/6650/chat-server/client-part2/target/classes:/Users/kk/.m2/repository/javax/websocket/javax.websocket-api/1.1/javax.websocket-api-1.1.jar:/Users/kk/.m2/repository/org/glassfish/tyrus/bundles/tyrus-standalone-client/1.17/tyrus-standalone-client-1.17.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar cs6650.assignment.chatclient.LoadTestClient1
+
+>>> Starting Scenario: 128 threads, Total 50000 messages
+
+====== PERFORMANCE METRICS ======
+Successful messages: 50000
+Failed messages: 0
+Total runtime (Wall Time): 8082 ms
+Mean latency: 11.84 ms
+P50 latency: 11.69 ms
+P95 latency: 12.73 ms
+P99 latency: 17.18 ms
+Overall throughput: 6186.59 msg/s
+
+====== CONNECTION STATISTICS ======
+Total connections attempted: 128
+Total reconnections: 0
+
+====== LITTLE'S LAW ANALYSIS ======
+Predicted Throughput: 0.00 msg/s
+Actual Throughput: 6186.59 msg/s
+Efficiency: Infinity%
+
+========================================
+>>> Fetching Metrics from consumer-v3...
+========================================
+>>> Metrics API Response:
+{
+  "totalMessagesProcessed":11213,
+  "messagesPerSecond":448.52,
+  "activeUsers":10636,
+  "topUsers":[{
+  "userId":"65888",
+  "messageCount":4
+},{
+  "userId":"84308",
+  "messageCount":3
+},{
+  "userId":"71195",
+  "messageCount":3
+},{
+  "userId":"61763",
+  "messageCount":3
+},{
+  "userId":"60467",
+  "messageCount":3
+},{
+  "userId":"5235",
+  "messageCount":3
+},{
+  "userId":"22550",
+  "messageCount":3
+},{
+  "userId":"22615",
+  "messageCount":3
+},{
+  "userId":"83727",
+  "messageCount":3
+},{
+  "userId":"74164",
+  "messageCount":3
+}],
+  "topRooms":[{
+  "roomId":"3",
+  "messageCount":691
+},{
+  "roomId":"6",
+  "messageCount":668
+},{
+  "roomId":"7",
+  "messageCount":645
+},{
+  "roomId":"8",
+  "messageCount":644
+},{
+  "roomId":"4",
+  "messageCount":642
+},{
+  "roomId":"2",
+  "messageCount":618
+},{
+  "roomId":"5",
+  "messageCount":612
+},{
+  "roomId":"18",
+  "messageCount":577
+},{
+  "roomId":"14",
+  "messageCount":567
+},{
+  "roomId":"1",
+  "messageCount":567
+}],
+  "writeBufferSize":60,
+  "totalWrittenToDB":11005,
+  "totalFailedWrites":0,
+  "deadLetterCount":0,
+  "dbStats":{
+  "totalMessagesInDb":11153,
+  "activeUsersLastHour":10713,
+  "topUsersByMessages":[{
+  "userId":"65888",
+  "messageCount":4
+},{
+  "userId":"60467",
+  "messageCount":3
+},{
+  "userId":"63849",
+  "messageCount":3
+},{
+  "userId":"22550",
+  "messageCount":3
+},{
+  "userId":"61763",
+  "messageCount":3
+},{
+  "userId":"2069",
+  "messageCount":3
+},{
+  "userId":"22615",
+  "messageCount":3
+},{
+  "userId":"5235",
+  "messageCount":3
+},{
+  "userId":"43457",
+  "messageCount":3
+},{
+  "userId":"33974",
+  "messageCount":3
+}],
+  "topRoomsByMessages":[{
+  "roomId":"3",
+  "messageCount":708
+},{
+  "roomId":"6",
+  "messageCount":674
+},{
+  "roomId":"4",
+  "messageCount":668
+},{
+  "roomId":"8",
+  "messageCount":660
+},{
+  "roomId":"7",
+  "messageCount":660
+},{
+  "roomId":"2",
+  "messageCount":641
+},{
+  "roomId":"5",
+  "messageCount":630
+},{
+  "roomId":"1",
+  "messageCount":593
+},{
+  "roomId":"18",
+  "messageCount":586
+},{
+  "roomId":"14",
+  "messageCount":579
+}],
+  "messagesPerMinute":[{
+  "minute":"2026-03-23 02:36",
+  "count":11536
+}]
+}
+}
+========================================
+
+Process finished with exit code 0
+
+test:500/500
+/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home/bin/java -javaagent:/Users/kk/Desktop/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=50015 -Dfile.encoding=UTF-8 -classpath /Users/kk/Desktop/6650/chat-server/client-part2/target/classes:/Users/kk/.m2/repository/javax/websocket/javax.websocket-api/1.1/javax.websocket-api-1.1.jar:/Users/kk/.m2/repository/org/glassfish/tyrus/bundles/tyrus-standalone-client/1.17/tyrus-standalone-client-1.17.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar cs6650.assignment.chatclient.LoadTestClient1
+
+>>> Starting Scenario: 128 threads, Total 50000 messages
+
+====== PERFORMANCE METRICS ======
+Successful messages: 50000
+Failed messages: 0
+Total runtime (Wall Time): 8013 ms
+Mean latency: 11.80 ms
+P50 latency: 11.72 ms
+P95 latency: 12.74 ms
+P99 latency: 16.42 ms
+Overall throughput: 6239.86 msg/s
+
+====== CONNECTION STATISTICS ======
+Total connections attempted: 128
+Total reconnections: 0
+
+====== LITTLE'S LAW ANALYSIS ======
+Predicted Throughput: 0.00 msg/s
+Actual Throughput: 6239.86 msg/s
+Efficiency: Infinity%
+
+========================================
+>>> Fetching Metrics from consumer-v3...
+========================================
+>>> Metrics API Response:
+{
+  "totalMessagesProcessed":3713,
+  "messagesPerSecond":185.65,
+  "activeUsers":3647,
+  "topUsers":[{
+  "userId":"80921",
+  "messageCount":3
+},{
+  "userId":"3646",
+  "messageCount":2
+},{
+  "userId":"81865",
+  "messageCount":2
+},{
+  "userId":"1022",
+  "messageCount":2
+},{
+  "userId":"99181",
+  "messageCount":2
+},{
+  "userId":"35982",
+  "messageCount":2
+},{
+  "userId":"47959",
+  "messageCount":2
+},{
+  "userId":"87991",
+  "messageCount":2
+},{
+  "userId":"13809",
+  "messageCount":2
+},{
+  "userId":"21401",
+  "messageCount":2
+}],
+  "topRooms":[{
+  "roomId":"8",
+  "messageCount":276
+},{
+  "roomId":"6",
+  "messageCount":230
+},{
+  "roomId":"2",
+  "messageCount":216
+},{
+  "roomId":"7",
+  "messageCount":211
+},{
+  "roomId":"4",
+  "messageCount":208
+},{
+  "roomId":"3",
+  "messageCount":203
+},{
+  "roomId":"9",
+  "messageCount":198
+},{
+  "roomId":"20",
+  "messageCount":191
+},{
+  "roomId":"19",
+  "messageCount":189
+},{
+  "roomId":"17",
+  "messageCount":181
+}],
+  "writeBufferSize":0,
+  "totalWrittenToDB":3577,
+  "totalFailedWrites":0,
+  "deadLetterCount":0,
+  "dbStats":{
+  "totalMessagesInDb":3605,
+  "activeUsersLastHour":3647,
+  "topUsersByMessages":[{
+  "userId":"80921",
+  "messageCount":3
+},{
+  "userId":"14867",
+  "messageCount":2
+},{
+  "userId":"22231",
+  "messageCount":2
+},{
+  "userId":"17756",
+  "messageCount":2
+},{
+  "userId":"15568",
+  "messageCount":2
+},{
+  "userId":"21401",
+  "messageCount":2
+},{
+  "userId":"14401",
+  "messageCount":2
+},{
+  "userId":"13809",
+  "messageCount":2
+},{
+  "userId":"12665",
+  "messageCount":2
+},{
+  "userId":"1022",
+  "messageCount":2
+}],
+  "topRoomsByMessages":[{
+  "roomId":"8",
+  "messageCount":276
+},{
+  "roomId":"6",
+  "messageCount":230
+},{
+  "roomId":"2",
+  "messageCount":216
+},{
+  "roomId":"7",
+  "messageCount":211
+},{
+  "roomId":"4",
+  "messageCount":208
+},{
+  "roomId":"3",
+  "messageCount":203
+},{
+  "roomId":"9",
+  "messageCount":198
+},{
+  "roomId":"20",
+  "messageCount":191
+},{
+  "roomId":"19",
+  "messageCount":189
+},{
+  "roomId":"17",
+  "messageCount":181
+}],
+  "messagesPerMinute":[{
+  "minute":"2026-03-23 02:45",
+  "count":3713
+}]
+}
+}
+========================================
+
+Process finished with exit code 0
+
+1000/1000
+/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home/bin/java -javaagent:/Users/kk/Desktop/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=51764 -Dfile.encoding=UTF-8 -classpath /Users/kk/Desktop/6650/chat-server/client-part2/target/classes:/Users/kk/.m2/repository/javax/websocket/javax.websocket-api/1.1/javax.websocket-api-1.1.jar:/Users/kk/.m2/repository/org/glassfish/tyrus/bundles/tyrus-standalone-client/1.17/tyrus-standalone-client-1.17.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar cs6650.assignment.chatclient.LoadTestClient1
+
+>>> Starting Scenario: 128 threads, Total 50000 messages
+
+====== PERFORMANCE METRICS ======
+Successful messages: 50000
+Failed messages: 0
+Total runtime (Wall Time): 8066 ms
+Mean latency: 11.86 ms
+P50 latency: 11.65 ms
+P95 latency: 12.71 ms
+P99 latency: 18.44 ms
+Overall throughput: 6198.86 msg/s
+
+====== CONNECTION STATISTICS ======
+Total connections attempted: 128
+Total reconnections: 0
+
+====== LITTLE'S LAW ANALYSIS ======
+Predicted Throughput: 0.00 msg/s
+Actual Throughput: 6198.86 msg/s
+Efficiency: Infinity%
+
+========================================
+>>> Fetching Metrics from consumer-v3...
+========================================
+>>> Metrics API Response:
+{
+  "totalMessagesProcessed":84227,
+  "messagesPerSecond":10.232900012149193,
+  "activeUsers":56864,
+  "topUsers":[{
+  "userId":"4826",
+  "messageCount":7
+},{
+  "userId":"70160",
+  "messageCount":7
+},{
+  "userId":"12522",
+  "messageCount":6
+},{
+  "userId":"36428",
+  "messageCount":6
+},{
+  "userId":"8184",
+  "messageCount":6
+},{
+  "userId":"32570",
+  "messageCount":6
+},{
+  "userId":"42141",
+  "messageCount":6
+},{
+  "userId":"8843",
+  "messageCount":6
+},{
+  "userId":"86101",
+  "messageCount":6
+},{
+  "userId":"13591",
+  "messageCount":6
+}],
+  "topRooms":[{
+  "roomId":"6",
+  "messageCount":4656
+},{
+  "roomId":"4",
+  "messageCount":4639
+},{
+  "roomId":"2",
+  "messageCount":4613
+},{
+  "roomId":"5",
+  "messageCount":4608
+},{
+  "roomId":"8",
+  "messageCount":4602
+},{
+  "roomId":"7",
+  "messageCount":4586
+},{
+  "roomId":"3",
+  "messageCount":4567
+},{
+  "roomId":"1",
+  "messageCount":4543
+},{
+  "roomId":"16",
+  "messageCount":4024
+},{
+  "roomId":"19",
+  "messageCount":4003
+}],
+  "writeBufferSize":0,
+  "totalWrittenToDB":83829,
+  "totalFailedWrites":398,
+  "deadLetterCount":398,
+  "dbStats":{
+  "totalMessagesInDb":50000,
+  "activeUsersLastHour":39291,
+  "topUsersByMessages":[{
+  "userId":"20353",
+  "messageCount":6
+},{
+  "userId":"13591",
+  "messageCount":6
+},{
+  "userId":"50533",
+  "messageCount":5
+},{
+  "userId":"48042",
+  "messageCount":5
+},{
+  "userId":"65905",
+  "messageCount":5
+},{
+  "userId":"71360",
+  "messageCount":5
+},{
+  "userId":"48781",
+  "messageCount":5
+},{
+  "userId":"51678",
+  "messageCount":5
+},{
+  "userId":"1500",
+  "messageCount":5
+},{
+  "userId":"72381",
+  "messageCount":5
+}],
+  "topRoomsByMessages":[{
+  "roomId":"1",
+  "messageCount":2738
+},{
+  "roomId":"5",
+  "messageCount":2737
+},{
+  "roomId":"3",
+  "messageCount":2734
+},{
+  "roomId":"2",
+  "messageCount":2734
+},{
+  "roomId":"8",
+  "messageCount":2733
+},{
+  "roomId":"6",
+  "messageCount":2732
+},{
+  "roomId":"7",
+  "messageCount":2732
+},{
+  "roomId":"4",
+  "messageCount":2729
+},{
+  "roomId":"13",
+  "messageCount":2350
+},{
+  "roomId":"18",
+  "messageCount":2347
+}],
+  "messagesPerMinute":[{
+  "minute":"2026-03-23 05:02",
+  "count":50000
+}]
+}
+}
+========================================
+
+Process finished with exit code 0
+5000/1000
+/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home/bin/java -javaagent:/Users/kk/Desktop/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=51955 -Dfile.encoding=UTF-8 -classpath /Users/kk/Desktop/6650/chat-server/client-part2/target/classes:/Users/kk/.m2/repository/javax/websocket/javax.websocket-api/1.1/javax.websocket-api-1.1.jar:/Users/kk/.m2/repository/org/glassfish/tyrus/bundles/tyrus-standalone-client/1.17/tyrus-standalone-client-1.17.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar cs6650.assignment.chatclient.LoadTestClient1
+
+>>> Starting Scenario: 128 threads, Total 50000 messages
+
+====== PERFORMANCE METRICS ======
+Successful messages: 50000
+Failed messages: 0
+Total runtime (Wall Time): 8070 ms
+Mean latency: 11.77 ms
+P50 latency: 11.51 ms
+P95 latency: 12.68 ms
+P99 latency: 16.14 ms
+Overall throughput: 6195.79 msg/s
+
+====== CONNECTION STATISTICS ======
+Total connections attempted: 128
+Total reconnections: 0
+
+====== LITTLE'S LAW ANALYSIS ======
+Predicted Throughput: 0.00 msg/s
+Actual Throughput: 6195.79 msg/s
+Efficiency: Infinity%
+
+========================================
+>>> Fetching Metrics from consumer-v3...
+========================================
+>>> Metrics API Response:
+{
+  "totalMessagesProcessed":134227,
+  "messagesPerSecond":15.60234801813321,
+  "activeUsers":73844,
+  "topUsers":[{
+  "userId":"32463",
+  "messageCount":9
+},{
+  "userId":"66171",
+  "messageCount":8
+},{
+  "userId":"8843",
+  "messageCount":8
+},{
+  "userId":"84687",
+  "messageCount":8
+},{
+  "userId":"55031",
+  "messageCount":8
+},{
+  "userId":"99948",
+  "messageCount":7
+},{
+  "userId":"85647",
+  "messageCount":7
+},{
+  "userId":"81140",
+  "messageCount":7
+},{
+  "userId":"42196",
+  "messageCount":7
+},{
+  "userId":"42141",
+  "messageCount":7
+}],
+  "topRooms":[{
+  "roomId":"6",
+  "messageCount":7390
+},{
+  "roomId":"4",
+  "messageCount":7370
+},{
+  "roomId":"2",
+  "messageCount":7347
+},{
+  "roomId":"5",
+  "messageCount":7341
+},{
+  "roomId":"8",
+  "messageCount":7334
+},{
+  "roomId":"7",
+  "messageCount":7324
+},{
+  "roomId":"3",
+  "messageCount":7306
+},{
+  "roomId":"1",
+  "messageCount":7274
+},{
+  "roomId":"16",
+  "messageCount":6366
+},{
+  "roomId":"19",
+  "messageCount":6345
+}],
+  "writeBufferSize":0,
+  "totalWrittenToDB":133829,
+  "totalFailedWrites":398,
+  "deadLetterCount":398,
+  "dbStats":{
+  "totalMessagesInDb":50000,
+  "activeUsersLastHour":39224,
+  "topUsersByMessages":[{
+  "userId":"42792",
+  "messageCount":6
+},{
+  "userId":"26184",
+  "messageCount":6
+},{
+  "userId":"41307",
+  "messageCount":5
+},{
+  "userId":"41784",
+  "messageCount":5
+},{
+  "userId":"36895",
+  "messageCount":5
+},{
+  "userId":"16877",
+  "messageCount":5
+},{
+  "userId":"38761",
+  "messageCount":5
+},{
+  "userId":"46063",
+  "messageCount":5
+},{
+  "userId":"34607",
+  "messageCount":5
+},{
+  "userId":"20952",
+  "messageCount":5
+}],
+  "topRoomsByMessages":[{
+  "roomId":"3",
+  "messageCount":2739
+},{
+  "roomId":"7",
+  "messageCount":2738
+},{
+  "roomId":"6",
+  "messageCount":2734
+},{
+  "roomId":"2",
+  "messageCount":2734
+},{
+  "roomId":"5",
+  "messageCount":2733
+},{
+  "roomId":"8",
+  "messageCount":2732
+},{
+  "roomId":"1",
+  "messageCount":2731
+},{
+  "roomId":"4",
+  "messageCount":2731
+},{
+  "roomId":"10",
+  "messageCount":2349
+},{
+  "roomId":"13",
+  "messageCount":2348
+}],
+  "messagesPerMinute":[{
+  "minute":"2026-03-23 05:08",
+  "count":50000
+}]
+}
+}
+========================================
+
+Process finished with exit code 0
+1000/100
+/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home/bin/java -javaagent:/Users/kk/Desktop/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=53892 -Dfile.encoding=UTF-8 -classpath /Users/kk/Desktop/6650/chat-server/client-part2/target/classes:/Users/kk/.m2/repository/javax/websocket/javax.websocket-api/1.1/javax.websocket-api-1.1.jar:/Users/kk/.m2/repository/org/glassfish/tyrus/bundles/tyrus-standalone-client/1.17/tyrus-standalone-client-1.17.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.2/jackson-databind-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar:/Users/kk/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar cs6650.assignment.chatclient.LoadTestClient1
+
+>>> Starting Scenario: 128 threads, Total 50000 messages
+
+====== PERFORMANCE METRICS ======
+Successful messages: 50000
+Failed messages: 0
+Total runtime (Wall Time): 8032 ms
+Mean latency: 11.71 ms
+P50 latency: 11.38 ms
+P95 latency: 12.64 ms
+P99 latency: 14.20 ms
+Overall throughput: 6225.10 msg/s
+
+====== CONNECTION STATISTICS ======
+Total connections attempted: 128
+Total reconnections: 0
+
+====== LITTLE'S LAW ANALYSIS ======
+Predicted Throughput: 0.00 msg/s
+Actual Throughput: 6225.10 msg/s
+Efficiency: Infinity%
+
+========================================
+>>> Fetching Metrics from consumer-v3...
+========================================
+>>> Metrics API Response:
+{
+  "totalMessagesProcessed":50000,
+  "messagesPerSecond":42.30118443316413,
+  "activeUsers":39439,
+  "topUsers":[{
+  "userId":"7271",
+  "messageCount":6
+},{
+  "userId":"14085",
+  "messageCount":6
+},{
+  "userId":"95455",
+  "messageCount":5
+},{
+  "userId":"81152",
+  "messageCount":5
+},{
+  "userId":"29758",
+  "messageCount":5
+},{
+  "userId":"49127",
+  "messageCount":5
+},{
+  "userId":"62242",
+  "messageCount":5
+},{
+  "userId":"25672",
+  "messageCount":5
+},{
+  "userId":"23156",
+  "messageCount":5
+},{
+  "userId":"57720",
+  "messageCount":5
+}],
+  "topRooms":[{
+  "roomId":"3",
+  "messageCount":2738
+},{
+  "roomId":"6",
+  "messageCount":2738
+},{
+  "roomId":"8",
+  "messageCount":2737
+},{
+  "roomId":"5",
+  "messageCount":2734
+},{
+  "roomId":"7",
+  "messageCount":2734
+},{
+  "roomId":"2",
+  "messageCount":2732
+},{
+  "roomId":"1",
+  "messageCount":2731
+},{
+  "roomId":"4",
+  "messageCount":2731
+},{
+  "roomId":"11",
+  "messageCount":2351
+},{
+  "roomId":"20",
+  "messageCount":2348
+}],
+  "writeBufferSize":0,
+  "totalWrittenToDB":50000,
+  "totalFailedWrites":0,
+  "deadLetterCount":0,
+  "dbStats":{
+  "totalMessagesInDb":50000,
+  "activeUsersLastHour":39439,
+  "topUsersByMessages":[{
+  "userId":"14085",
+  "messageCount":6
+},{
+  "userId":"7271",
+  "messageCount":6
+},{
+  "userId":"16798",
+  "messageCount":5
+},{
+  "userId":"23156",
+  "messageCount":5
+},{
+  "userId":"38411",
+  "messageCount":5
+},{
+  "userId":"57720",
+  "messageCount":5
+},{
+  "userId":"25672",
+  "messageCount":5
+},{
+  "userId":"38667",
+  "messageCount":5
+},{
+  "userId":"29758",
+  "messageCount":5
+},{
+  "userId":"62242",
+  "messageCount":5
+}],
+  "topRoomsByMessages":[{
+  "roomId":"3",
+  "messageCount":2738
+},{
+  "roomId":"6",
+  "messageCount":2738
+},{
+  "roomId":"8",
+  "messageCount":2737
+},{
+  "roomId":"7",
+  "messageCount":2734
+},{
+  "roomId":"5",
+  "messageCount":2734
+},{
+  "roomId":"2",
+  "messageCount":2732
+},{
+  "roomId":"1",
+  "messageCount":2731
+},{
+  "roomId":"4",
+  "messageCount":2731
+},{
+  "roomId":"11",
+  "messageCount":2351
+},{
+  "roomId":"10",
+  "messageCount":2348
+}],
+  "messagesPerMinute":[{
+  "minute":"2026-03-23 05:34",
+  "count":8655
+},{
+  "minute":"2026-03-23 05:35",
+  "count":41345
+}]
+}
+}
+========================================
+
+Process finished with exit code 0

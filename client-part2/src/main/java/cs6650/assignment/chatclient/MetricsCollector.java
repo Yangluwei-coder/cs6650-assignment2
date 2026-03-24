@@ -52,7 +52,9 @@ public class MetricsCollector {
         Collections.sort(sorted);
         int n = sorted.size();
         double mean = sorted.stream().mapToDouble(Double::doubleValue).average().orElse(0);
-        double p99 = sorted.get((int) (n * 0.99));
+        double p50 = sorted.get((int)(n * 0.50));
+        double p95 = sorted.get((int)(n * 0.95));
+        double p99 = sorted.get((int)(n * 0.99));
         double seconds = totalRuntimeMs / 1000.0;
         double actualThroughput = success.sum() / seconds;
 
@@ -61,6 +63,8 @@ public class MetricsCollector {
         System.out.println("Failed messages: " + failure.sum());
         System.out.println("Total runtime (Wall Time): " + totalRuntimeMs + " ms");
         System.out.println("Mean latency: " + String.format("%.2f", mean) + " ms");
+        System.out.println("P50 latency: " + String.format("%.2f", p50) + " ms");
+        System.out.println("P95 latency: " + String.format("%.2f", p95) + " ms");
         System.out.println("P99 latency: " + String.format("%.2f", p99) + " ms");
         System.out.println("Overall throughput: " + String.format("%.2f", actualThroughput) + " msg/s");
 

@@ -42,7 +42,7 @@ public class ChatSender implements Runnable {
                     });
 
                     while (true) {
-                        ChatMessage msg = queue.poll(3, TimeUnit.SECONDS);
+                        ChatMessage msg = queue.poll(30, TimeUnit.SECONDS);
                         if (msg == null) break;
 
                         long startTime = System.nanoTime();
@@ -50,8 +50,8 @@ public class ChatSender implements Runnable {
 
                         try {
                             String payload = objectMapper.writeValueAsString(msg);
-                            session.getBasicRemote().sendText(payload);
-                            Thread.sleep(10);
+                            session.getAsyncRemote().sendText(payload);
+                            Thread.sleep(2);
                             success = true;
                         } catch (Exception e) {
                             System.err.println("Send Error: " + e.getMessage());
